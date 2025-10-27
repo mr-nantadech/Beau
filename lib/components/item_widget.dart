@@ -1,3 +1,4 @@
+import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,12 @@ import 'item_model.dart';
 export 'item_model.dart';
 
 class ItemWidget extends StatefulWidget {
-  const ItemWidget({super.key});
+  const ItemWidget({
+    super.key,
+    this.promote,
+  });
+
+  final PromoteStruct? promote;
 
   @override
   State<ItemWidget> createState() => _ItemWidgetState();
@@ -70,7 +76,7 @@ class _ItemWidgetState extends State<ItemWidget> {
         ClipRRect(
           borderRadius: BorderRadius.circular(8.0),
           child: Image.network(
-            'https://ovjyikbtbamwfbbazahk.supabase.co/storage/v1/object/public/clinic-pictures/Full/49.webp',
+            '',
             width: 72.0,
             height: 80.0,
             fit: BoxFit.cover,
@@ -102,7 +108,10 @@ class _ItemWidgetState extends State<ItemWidget> {
                 children: [
                   Expanded(
                     child: Text(
-                      '฿ 1,290.-',
+                      valueOrDefault<String>(
+                        widget.promote?.promoId.toString(),
+                        '9',
+                      ),
                       textAlign: TextAlign.start,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.inter(

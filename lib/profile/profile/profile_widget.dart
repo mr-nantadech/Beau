@@ -541,6 +541,9 @@ class _ProfileWidgetState extends State<ProfileWidget>
                                         );
                                       },
                                     );
+
+                                    context
+                                        .pushNamed(LoginScreenWidget.routeName);
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

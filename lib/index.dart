@@ -64,3 +64,8 @@ export '/gangnam_clinic/soyeon_promotion01_copy/soyeon_promotion01_copy_widget.d
 export '/cartt/cartt_widget.dart' show CarttWidget;
 export '/categories/categories_widget.dart' show CategoriesWidget;
 export '/categories_copy/categories_copy_widget.dart' show CategoriesCopyWidget;
+export '/login_screen/login_screen_widget.dart' show LoginScreenWidget;
+export '/booking/cart_page/cart_page_widget.dart' show CartPageWidget;
+export '/booking/booking2/booking2_widget.dart' show Booking2Widget;
+export '/booking/booking_details/booking_details_widget.dart'
+    show BookingDetailsWidget;

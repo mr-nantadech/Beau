@@ -1,8 +1,10 @@
+import '/auth/supabase_auth/auth_util.dart';
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -332,8 +334,18 @@ class _GangnamPromotion01WidgetState extends State<GangnamPromotion01Widget>
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             FFButtonWidget(
-                              onPressed: () {
-                                print('Button pressed ...');
+                              onPressed: () async {
+                                await CartItemsTable().insert({
+                                  'user_id': currentUserUid,
+                                  'promo_id':
+                                      gangnamPromotion01PromotionsRow.promoId,
+                                  'quantity': 1,
+                                  'added_at': supaSerialize<DateTime>(
+                                      getCurrentTimestamp),
+                                  'status': 'active',
+                                });
+
+                                context.pushNamed(HomePageWidget.routeName);
                               },
                               text: 'เพิ่มลงในตระกร้า',
                               options: FFButtonOptions(

@@ -34,4 +34,7 @@ class UserExtraRow extends SupabaseDataRow {
 
   String? get lastName => getField<String>('last_name');
   set lastName(String? value) => setField<String>('last_name', value);
+
+  String? get fullName => getField<String>('full_name');
+  set fullName(String? value) => setField<String>('full_name', value);
 }

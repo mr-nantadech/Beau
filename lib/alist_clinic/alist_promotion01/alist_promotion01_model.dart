@@ -1,4 +1,5 @@
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'alist_promotion01_widget.dart' show AlistPromotion01Widget;
 import 'package:flutter/material.dart';
 

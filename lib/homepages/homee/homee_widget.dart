@@ -1,6 +1,7 @@
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'homee_model.dart';
@@ -39,8 +40,8 @@ class _HomeeWidgetState extends State<HomeeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<PromotionsRow>>(
-      future: PromotionsTable().querySingleRow(
+    return FutureBuilder<List<CartItemsRow>>(
+      future: CartItemsTable().querySingleRow(
         queryFn: (q) => q,
       ),
       builder: (context, snapshot) {
@@ -58,10 +59,10 @@ class _HomeeWidgetState extends State<HomeeWidget> {
             ),
           );
         }
-        List<PromotionsRow> columnPromotionsRowList = snapshot.data!;
+        List<CartItemsRow> columnCartItemsRowList = snapshot.data!;
 
-        final columnPromotionsRow = columnPromotionsRowList.isNotEmpty
-            ? columnPromotionsRowList.first
+        final columnCartItemsRow = columnCartItemsRowList.isNotEmpty
+            ? columnCartItemsRowList.first
             : null;
 
         return Column(
@@ -99,58 +100,25 @@ class _HomeeWidgetState extends State<HomeeWidget> {
                                     .fontStyle,
                               ),
                         ),
-                        FutureBuilder<List<UserExtraRow>>(
-                          future: UserExtraTable().querySingleRow(
-                            queryFn: (q) => q,
-                          ),
-                          builder: (context, snapshot) {
-                            // Customize what your widget looks like when it's loading.
-                            if (!snapshot.hasData) {
-                              return Center(
-                                child: SizedBox(
-                                  width: 50.0,
-                                  height: 50.0,
-                                  child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      FlutterFlowTheme.of(context).primary,
-                                    ),
-                                  ),
+                        Text(
+                          '',
+                          style: FlutterFlowTheme.of(context)
+                              .titleSmall
+                              .override(
+                                font: GoogleFonts.lato(
+                                  fontWeight: FontWeight.normal,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
                                 ),
-                              );
-                            }
-                            List<UserExtraRow> textUserExtraRowList =
-                                snapshot.data!;
-
-                            final textUserExtraRow =
-                                textUserExtraRowList.isNotEmpty
-                                    ? textUserExtraRowList.first
-                                    : null;
-
-                            return Text(
-                              valueOrDefault<String>(
-                                textUserExtraRow?.firstName,
-                                'ชื่อ',
+                                color: FlutterFlowTheme.of(context).primaryText,
+                                fontSize: 17.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.normal,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontStyle,
                               ),
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.lato(
-                                      fontWeight: FontWeight.normal,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryText,
-                                    fontSize: 17.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.normal,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            );
-                          },
                         ),
                       ],
                     ),
@@ -189,19 +157,29 @@ class _HomeeWidgetState extends State<HomeeWidget> {
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 8.0, 0.0, 0.0, 0.0),
-                            child: Container(
-                              width: 48.0,
-                              height: 48.0,
-                              decoration: BoxDecoration(
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                borderRadius: BorderRadius.circular(16.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              child: Icon(
-                                Icons.shopping_basket,
-                                color: FlutterFlowTheme.of(context).primaryText,
-                                size: 24.0,
+                            child: InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                context.pushNamed(CarttWidget.routeName);
+                              },
+                              child: Container(
+                                width: 48.0,
+                                height: 48.0,
+                                decoration: BoxDecoration(
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryBackground,
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  shape: BoxShape.rectangle,
+                                ),
+                                child: Icon(
+                                  Icons.shopping_basket,
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                  size: 24.0,
+                                ),
                               ),
                             ),
                           ),

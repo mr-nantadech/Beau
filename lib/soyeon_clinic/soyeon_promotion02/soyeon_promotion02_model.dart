@@ -1,4 +1,5 @@
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'soyeon_promotion02_widget.dart' show SoyeonPromotion02Widget;
 import 'package:flutter/material.dart';
 
